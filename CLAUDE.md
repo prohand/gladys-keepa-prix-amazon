@@ -31,16 +31,19 @@ pushing.
 ## Architecture
 
 ```
-index.js                          SDK wiring only: handlers registered before connect()
-src/devices/index.js              registry of the device blueprints + dispatch helpers
-src/devices/<type>.js             one device type per file (buildDevice, onPoll, onSetValue...)
+index.js                          entry point: new GladysIntegration(), registerHandlers, connect()
+src/app.js                        SDK wiring: every handler, registered before connect()
+src/keepa.js                      Keepa API client (product + token endpoints, marketplaces, price types)
+src/tracker.js                    price reads on its own timer, states, scene trigger detection, /data save
+src/devices/index.js              discovery list (one device per tracked product)
+src/devices/product.js            the tracked Amazon product device (price, lowest, 90-day average)
+src/actions.js                    manifest `actions` (test_connection)
 src/scenes.js                     scene action handlers (manifest `scene_actions`)
 src/widgets.js                    dashboard widget handlers (manifest `widgets`)
-src/config.js                     DEFAULT_CONFIG (mirrors the manifest defaults) + normalization
-src/weather.js                    example driver (Open-Meteo)
+src/config.js                     DEFAULT_CONFIG (mirrors the manifest defaults) + product list parsing
 gladys-assistant-integration.json manifest: name, config_schema, actions, image...
-docs/en.md, docs/fr.md            user documentation, re-hosted by Gladys (mandatory)
-test/                             node --test, against the SDK's fake Gladys (integration-sdk/testing)
+docs/en.md, fr.md, de.md, es.md   user documentation, re-hosted by Gladys (mandatory)
+test/                             node --test, against the SDK's fake Gladys and a fake Keepa (test/helpers.js)
 .github/scripts/release.mjs       release helpers (manifest bump, changelog), tested in test/
 ```
 

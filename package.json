@@ -2,7 +2,7 @@
   "name": "gladys-keepa-prix-amazon",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Keepa integration for Gladys Assistant: Amazon price tracking and price drop alerts.",
   "type": "module",
   "main": "index.js",
   "scripts": {

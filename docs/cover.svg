@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="534" viewBox="0 0 800 534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2633"/>
+      <stop offset="1" stop-color="#2c3e50"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+
+  <!-- Price history card -->
+  <g transform="translate(50 90)">
+    <rect width="330" height="250" rx="22" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2"/>
+    <!-- grid -->
+    <g stroke="#ffffff" stroke-opacity="0.12" stroke-width="2">
+      <line x1="30" y1="60" x2="300" y2="60"/>
+      <line x1="30" y1="120" x2="300" y2="120"/>
+      <line x1="30" y1="180" x2="300" y2="180"/>
+    </g>
+    <!-- target price line -->
+    <line x1="30" y1="170" x2="300" y2="170" stroke="#4cc38a" stroke-width="3" stroke-dasharray="10 8"/>
+    <!-- price curve, stepping down -->
+    <polyline points="30,70 75,70 75,95 120,95 120,80 160,80 160,130 200,130 200,195 245,195"
+      fill="none" stroke="#ff9f1c" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="245" cy="195" r="12" fill="#ff9f1c" stroke="#1b2633" stroke-width="4"/>
+    <!-- drop arrow -->
+    <g transform="translate(245 22)">
+      <path d="M0 0 v52 M-16 38 L0 56 L16 38" fill="none" stroke="#4cc38a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <!-- Price tag -->
+  <g transform="translate(236 330) rotate(-12)">
+    <path d="M0 0 h120 l44 46 l-44 46 h-120 a14 14 0 0 1 -14 -14 v-64 a14 14 0 0 1 14 -14 z"
+      fill="#ff9f1c" stroke="#1b2633" stroke-width="5"/>
+    <circle cx="132" cy="46" r="9" fill="#1b2633"/>
+    <text x="52" y="62" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#1b2633" text-anchor="middle">-%</text>
+  </g>
+
+  <!-- Name -->
+  <text x="455" y="215" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="84" font-weight="bold" fill="#ffffff">Keepa</text>
+  <text x="458" y="275" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="44" fill="#ff9f1c">prix Amazon</text>
+  <text x="458" y="330" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="24" fill="#c9d4df">Price drop alerts</text>
+  <text x="458" y="362" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="24" fill="#c9d4df">for Gladys Assistant</text>
+
+  <!-- Bottom band -->
+  <rect y="474" width="800" height="60" fill="#000000" fill-opacity="0.2"/>
+  <text x="400" y="512" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="22" fill="#c9d4df" text-anchor="middle">Prix actuel · plus bas historique · prix cible · retour en stock</text>
+</svg>
