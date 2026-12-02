@@ -8,8 +8,8 @@
     "de": "Amazon-Preise mit Keepa verfolgen: Alarme bei Preissenkung, Zielpreis und Tiefstpreis.",
     "es": "Precios de Amazon con Keepa: alertas de bajada, de precio objetivo y de mínimo histórico."
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/prohand/gladys-keepa-prix-amazon:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/prohand/gladys-keepa-prix-amazon:1.1.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-keepa-prix-amazon/main/cover.png",
   "categories": ["services"],
