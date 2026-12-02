@@ -1,10 +1,12 @@
 # Keepa (prix Amazon)
 
-Alerte de baisse de prix
+Amazon price tracking for Gladys Assistant with [Keepa](https://keepa.com): one device per product (current price, lowest price ever, 90-day average), scene triggers on price drops, target prices, all-time lows and restocks, scene actions and a dashboard widget.
 
-_Intégration Keepa (prix Amazon) pour Gladys Assistant._
+_Suivi des prix Amazon avec Keepa : alertes de baisse de prix, de prix cible et de prix le plus bas._
 
-An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
+A paid [Keepa API](https://keepa.com/#!api) key is needed (cloud service).
+
+An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`, latest), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
 > Status: in development. Follow the progress in the [issues](https://github.com/prohand/gladys-keepa-prix-amazon/issues).
 

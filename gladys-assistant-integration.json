@@ -3,177 +3,875 @@
   "type": "device",
   "name": "Keepa (prix Amazon)",
   "description": {
-    "en": "Alerte de baisse de prix",
-    "fr": "Intégration Keepa (prix Amazon) pour Gladys Assistant.",
-    "de": "Keepa (prix Amazon)-Integration für Gladys Assistant.",
-    "es": "Integración de Keepa (prix Amazon) para Gladys Assistant."
+    "en": "Amazon price tracking with Keepa: price drop, target price and all-time low alerts.",
+    "fr": "Suivi des prix Amazon avec Keepa : alertes de baisse, de prix cible et de prix le plus bas.",
+    "de": "Amazon-Preise mit Keepa verfolgen: Alarme bei Preissenkung, Zielpreis und Tiefstpreis.",
+    "es": "Precios de Amazon con Keepa: alertas de bajada, de precio objetivo y de mínimo histórico."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/prohand/gladys-keepa-prix-amazon:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-keepa-prix-amazon/main/cover.png",
   "categories": ["services"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Keepa records the price history of Amazon products. Its API needs a paid plan: subscribe on keepa.com, then copy your private API key below. Each product read costs one token of your plan.",
+        "fr": "Keepa enregistre l'historique des prix des produits Amazon. Son API demande un abonnement payant : souscrivez sur keepa.com, puis copiez votre clé d'API privée ci-dessous. Chaque lecture d'un produit coûte un jeton de votre abonnement.",
+        "de": "Keepa zeichnet den Preisverlauf von Amazon-Produkten auf. Die API erfordert ein kostenpflichtiges Abo: Abonnieren Sie auf keepa.com und kopieren Sie Ihren privaten API-Schlüssel unten. Jede Produktabfrage kostet ein Token Ihres Abos.",
+        "es": "Keepa registra el historial de precios de los productos de Amazon. Su API requiere un plan de pago: suscríbase en keepa.com y copie abajo su clave de API privada. Cada lectura de un producto cuesta un token de su plan."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://keepa.com/#!api",
+          "label": {
+            "en": "Keepa API access",
+            "fr": "Accès à l'API Keepa",
+            "de": "Keepa-API-Zugang",
+            "es": "Acceso a la API de Keepa"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "api_key",
+      "type": "secret",
+      "label": {
+        "en": "Keepa API key",
+        "fr": "Clé d'API Keepa",
+        "de": "Keepa-API-Schlüssel",
+        "es": "Clave de API de Keepa"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Private key shown on keepa.com, API page.",
+        "fr": "Clé privée affichée sur keepa.com, page API.",
+        "de": "Privater Schlüssel, angezeigt auf keepa.com, Seite API.",
+        "es": "Clave privada que aparece en keepa.com, página API."
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
+      "key": "domain",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
+      "label": {
+        "en": "Amazon marketplace",
+        "fr": "Boutique Amazon",
+        "de": "Amazon-Marktplatz",
+        "es": "Tienda de Amazon"
+      },
+      "required": true,
+      "default": "fr",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "com",
+          "label": {
+            "en": "amazon.com",
+            "fr": "amazon.com",
+            "de": "amazon.com",
+            "es": "amazon.com"
+          }
+        },
+        {
+          "value": "co.uk",
+          "label": {
+            "en": "amazon.co.uk",
+            "fr": "amazon.co.uk",
+            "de": "amazon.co.uk",
+            "es": "amazon.co.uk"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "en": "amazon.de",
+            "fr": "amazon.de",
+            "de": "amazon.de",
+            "es": "amazon.de"
+          }
+        },
+        {
+          "value": "fr",
+          "label": {
+            "en": "amazon.fr",
+            "fr": "amazon.fr",
+            "de": "amazon.fr",
+            "es": "amazon.fr"
+          }
+        },
+        {
+          "value": "it",
+          "label": {
+            "en": "amazon.it",
+            "fr": "amazon.it",
+            "de": "amazon.it",
+            "es": "amazon.it"
+          }
+        },
+        {
+          "value": "es",
+          "label": {
+            "en": "amazon.es",
+            "fr": "amazon.es",
+            "de": "amazon.es",
+            "es": "amazon.es"
+          }
+        },
+        {
+          "value": "ca",
+          "label": {
+            "en": "amazon.ca",
+            "fr": "amazon.ca",
+            "de": "amazon.ca",
+            "es": "amazon.ca"
+          }
+        },
+        {
+          "value": "co.jp",
+          "label": {
+            "en": "amazon.co.jp",
+            "fr": "amazon.co.jp",
+            "de": "amazon.co.jp",
+            "es": "amazon.co.jp"
+          }
+        },
+        {
+          "value": "in",
+          "label": {
+            "en": "amazon.in",
+            "fr": "amazon.in",
+            "de": "amazon.in",
+            "es": "amazon.in"
+          }
+        },
+        {
+          "value": "com.mx",
+          "label": {
+            "en": "amazon.com.mx",
+            "fr": "amazon.com.mx",
+            "de": "amazon.com.mx",
+            "es": "amazon.com.mx"
+          }
+        },
+        {
+          "value": "com.br",
+          "label": {
+            "en": "amazon.com.br",
+            "fr": "amazon.com.br",
+            "de": "amazon.com.br",
+            "es": "amazon.com.br"
+          }
+        }
       ]
     },
     {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "key": "products",
+      "type": "string",
+      "label": {
+        "en": "Products to track",
+        "fr": "Produits à suivre",
+        "de": "Zu verfolgende Produkte",
+        "es": "Productos a seguir"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "ASINs or Amazon product links, separated by commas. Add a target price after a colon, with a dot: B08N5WRWNW:199.99",
+        "fr": "ASIN ou liens de produits Amazon, séparés par des virgules. Ajoutez un prix cible après deux-points, avec un point : B08N5WRWNW:199.99",
+        "de": "ASINs oder Amazon-Produktlinks, durch Kommas getrennt. Zielpreis nach einem Doppelpunkt, mit Punkt: B08N5WRWNW:199.99",
+        "es": "ASIN o enlaces de productos de Amazon, separados por comas. Añada un precio objetivo tras dos puntos, con punto: B08N5WRWNW:199.99"
+      },
+      "placeholder": {
+        "en": "e.g. B08N5WRWNW:199.99, B07XJ8C8F5",
+        "fr": "ex. B08N5WRWNW:199.99, B07XJ8C8F5",
+        "de": "z. B. B08N5WRWNW:199.99, B07XJ8C8F5",
+        "es": "p. ej. B08N5WRWNW:199.99, B07XJ8C8F5"
+      },
+      "required": false
+    },
+    {
+      "key": "price_type",
+      "type": "select",
+      "label": {
+        "en": "Price to track",
+        "fr": "Prix à suivre",
+        "de": "Zu verfolgender Preis",
+        "es": "Precio a seguir"
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": "new",
+      "options": [
+        {
+          "value": "new",
+          "label": {
+            "en": "Lowest new offer (Amazon or marketplace)",
+            "fr": "Offre neuve la moins chère (Amazon ou vendeurs tiers)",
+            "de": "Günstigstes Neuangebot (Amazon oder Marketplace)",
+            "es": "Oferta nueva más barata (Amazon o vendedores externos)"
+          }
+        },
+        {
+          "value": "amazon",
+          "label": {
+            "en": "Sold by Amazon",
+            "fr": "Vendu par Amazon",
+            "de": "Verkauf durch Amazon",
+            "es": "Vendido por Amazon"
+          }
+        },
+        {
+          "value": "buy_box",
+          "label": {
+            "en": "Buy box, shipping included",
+            "fr": "Buy box, livraison comprise",
+            "de": "Buy Box, inklusive Versand",
+            "es": "Buy box, envío incluido"
+          }
+        },
+        {
+          "value": "used",
+          "label": {
+            "en": "Lowest used offer",
+            "fr": "Offre d'occasion la moins chère",
+            "de": "Günstigstes Gebrauchtangebot",
+            "es": "Oferta de segunda mano más barata"
+          }
+        }
+      ]
+    },
+    {
+      "key": "drop_threshold",
+      "type": "number",
+      "label": {
+        "en": "Price drop alert threshold (%)",
+        "fr": "Seuil d'alerte de baisse (%)",
+        "de": "Schwelle für Preissenkungsalarm (%)",
+        "es": "Umbral de alerta de bajada (%)"
+      },
+      "description": {
+        "en": "Minimum fall, compared with the previous read, that fires the \"Price drop\" scene trigger. 0: every fall.",
+        "fr": "Baisse minimale, par rapport à la lecture précédente, qui déclenche le déclencheur de scène « Baisse de prix ». 0 : toute baisse.",
+        "de": "Mindestsenkung gegenüber der vorherigen Abfrage, die den Szenen-Auslöser „Preissenkung“ auslöst. 0: jede Senkung.",
+        "es": "Bajada mínima, respecto a la lectura anterior, que activa el disparador de escena «Bajada de precio». 0: cualquier bajada."
+      },
+      "required": false,
+      "default": 5,
+      "min": 0,
+      "max": 90
+    },
+    {
+      "key": "refresh_minutes",
+      "type": "number",
+      "label": {
+        "en": "Refresh interval (minutes)",
+        "fr": "Intervalle de rafraîchissement (minutes)",
+        "de": "Aktualisierungsintervall (Minuten)",
+        "es": "Intervalo de actualización (minutos)"
+      },
+      "description": {
+        "en": "How often the prices are read. Each read costs one Keepa token per product.",
+        "fr": "Fréquence de lecture des prix. Chaque lecture coûte un jeton Keepa par produit.",
+        "de": "Wie oft die Preise abgefragt werden. Jede Abfrage kostet ein Keepa-Token pro Produkt.",
+        "es": "Frecuencia de lectura de los precios. Cada lectura cuesta un token de Keepa por producto."
+      },
+      "required": false,
+      "default": 60,
+      "min": 15,
+      "max": 1440
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the Keepa connection",
+        "fr": "Tester la connexion à Keepa",
+        "de": "Keepa-Verbindung testen",
+        "es": "Probar la conexión con Keepa"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "price_drop",
+      "label": {
+        "en": "Price drop",
+        "fr": "Baisse de prix",
+        "de": "Preissenkung",
+        "es": "Bajada de precio"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The price of a tracked product fell by at least the configured threshold.",
+        "fr": "Le prix d'un produit suivi a baissé d'au moins le seuil configuré.",
+        "de": "Der Preis eines verfolgten Produkts ist mindestens um die eingestellte Schwelle gesunken.",
+        "es": "El precio de un producto seguido bajó al menos el umbral configurado."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Product",
+            "fr": "Produit",
+            "de": "Produkt",
+            "es": "Producto"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "title",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Product name",
+            "fr": "Nom du produit",
+            "de": "Produktname",
+            "es": "Nombre del producto"
+          }
+        },
+        {
+          "key": "asin",
+          "type": "string",
+          "label": {
+            "en": "ASIN",
+            "fr": "ASIN",
+            "de": "ASIN",
+            "es": "ASIN"
+          }
+        },
+        {
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "Price",
+            "fr": "Prix",
+            "de": "Preis",
+            "es": "Precio"
+          }
+        },
+        {
+          "key": "currency",
+          "type": "string",
+          "label": {
+            "en": "Currency",
+            "fr": "Devise",
+            "de": "Währung",
+            "es": "Moneda"
+          }
+        },
+        {
+          "key": "url",
+          "type": "string",
+          "label": {
+            "en": "Amazon link",
+            "fr": "Lien Amazon",
+            "de": "Amazon-Link",
+            "es": "Enlace de Amazon"
+          }
+        },
+        {
+          "key": "keepa_url",
+          "type": "string",
+          "label": {
+            "en": "Keepa price history",
+            "fr": "Historique des prix Keepa",
+            "de": "Keepa-Preisverlauf",
+            "es": "Historial de precios de Keepa"
+          }
+        },
+        {
+          "key": "previous_price",
+          "type": "number",
+          "label": {
+            "en": "Previous price",
+            "fr": "Prix précédent",
+            "de": "Vorheriger Preis",
+            "es": "Precio anterior"
+          }
+        },
+        {
+          "key": "drop_percent",
+          "type": "number",
+          "label": {
+            "en": "Drop (%)",
+            "fr": "Baisse (%)",
+            "de": "Senkung (%)",
+            "es": "Bajada (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "target_price_reached",
+      "label": {
+        "en": "Target price reached",
+        "fr": "Prix cible atteint",
+        "de": "Zielpreis erreicht",
+        "es": "Precio objetivo alcanzado"
+      },
+      "description": {
+        "en": "The price of a tracked product reached or went under its target price.",
+        "fr": "Le prix d'un produit suivi a atteint ou dépassé à la baisse son prix cible.",
+        "de": "Der Preis eines verfolgten Produkts hat seinen Zielpreis erreicht oder unterschritten.",
+        "es": "El precio de un producto seguido alcanzó o bajó de su precio objetivo."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Product",
+            "fr": "Produit",
+            "de": "Produkt",
+            "es": "Producto"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "title",
+          "type": "string",
+          "label": {
+            "en": "Product name",
+            "fr": "Nom du produit",
+            "de": "Produktname",
+            "es": "Nombre del producto"
+          }
+        },
+        {
+          "key": "asin",
+          "type": "string",
+          "label": {
+            "en": "ASIN",
+            "fr": "ASIN",
+            "de": "ASIN",
+            "es": "ASIN"
+          }
+        },
+        {
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "Price",
+            "fr": "Prix",
+            "de": "Preis",
+            "es": "Precio"
+          }
+        },
+        {
+          "key": "currency",
+          "type": "string",
+          "label": {
+            "en": "Currency",
+            "fr": "Devise",
+            "de": "Währung",
+            "es": "Moneda"
+          }
+        },
+        {
+          "key": "url",
+          "type": "string",
+          "label": {
+            "en": "Amazon link",
+            "fr": "Lien Amazon",
+            "de": "Amazon-Link",
+            "es": "Enlace de Amazon"
+          }
+        },
+        {
+          "key": "keepa_url",
+          "type": "string",
+          "label": {
+            "en": "Keepa price history",
+            "fr": "Historique des prix Keepa",
+            "de": "Keepa-Preisverlauf",
+            "es": "Historial de precios de Keepa"
+          }
+        },
+        {
+          "key": "target_price",
+          "type": "number",
+          "label": {
+            "en": "Target price",
+            "fr": "Prix cible",
+            "de": "Zielpreis",
+            "es": "Precio objetivo"
+          }
+        }
+      ]
+    },
+    {
+      "key": "lowest_price_reached",
+      "label": {
+        "en": "All-time low price",
+        "fr": "Prix le plus bas jamais vu",
+        "de": "Historischer Tiefstpreis",
+        "es": "Precio mínimo histórico"
+      },
+      "description": {
+        "en": "A tracked product dropped to the lowest price Keepa ever recorded for it.",
+        "fr": "Un produit suivi est descendu au prix le plus bas jamais enregistré par Keepa.",
+        "de": "Ein verfolgtes Produkt ist auf den niedrigsten je von Keepa erfassten Preis gefallen.",
+        "es": "Un producto seguido bajó al precio más bajo registrado nunca por Keepa."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Product",
+            "fr": "Produit",
+            "de": "Produkt",
+            "es": "Producto"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "title",
+          "type": "string",
+          "label": {
+            "en": "Product name",
+            "fr": "Nom du produit",
+            "de": "Produktname",
+            "es": "Nombre del producto"
+          }
+        },
+        {
+          "key": "asin",
+          "type": "string",
+          "label": {
+            "en": "ASIN",
+            "fr": "ASIN",
+            "de": "ASIN",
+            "es": "ASIN"
+          }
+        },
+        {
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "Price",
+            "fr": "Prix",
+            "de": "Preis",
+            "es": "Precio"
+          }
+        },
+        {
+          "key": "currency",
+          "type": "string",
+          "label": {
+            "en": "Currency",
+            "fr": "Devise",
+            "de": "Währung",
+            "es": "Moneda"
+          }
+        },
+        {
+          "key": "url",
+          "type": "string",
+          "label": {
+            "en": "Amazon link",
+            "fr": "Lien Amazon",
+            "de": "Amazon-Link",
+            "es": "Enlace de Amazon"
+          }
+        },
+        {
+          "key": "keepa_url",
+          "type": "string",
+          "label": {
+            "en": "Keepa price history",
+            "fr": "Historique des prix Keepa",
+            "de": "Keepa-Preisverlauf",
+            "es": "Historial de precios de Keepa"
+          }
+        },
+        {
+          "key": "previous_lowest",
+          "type": "number",
+          "label": {
+            "en": "Previous record",
+            "fr": "Record précédent",
+            "de": "Bisheriger Tiefstwert",
+            "es": "Récord anterior"
+          }
+        }
+      ]
+    },
+    {
+      "key": "back_in_stock",
+      "label": {
+        "en": "Back in stock",
+        "fr": "De nouveau disponible",
+        "de": "Wieder verfügbar",
+        "es": "De nuevo disponible"
+      },
+      "description": {
+        "en": "A tracked product without any offer is available again.",
+        "fr": "Un produit suivi qui n'avait plus d'offre est de nouveau disponible.",
+        "de": "Ein verfolgtes Produkt ohne Angebot ist wieder verfügbar.",
+        "es": "Un producto seguido sin ofertas vuelve a estar disponible."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Product",
+            "fr": "Produit",
+            "de": "Produkt",
+            "es": "Producto"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "title",
+          "type": "string",
+          "label": {
+            "en": "Product name",
+            "fr": "Nom du produit",
+            "de": "Produktname",
+            "es": "Nombre del producto"
+          }
+        },
+        {
+          "key": "asin",
+          "type": "string",
+          "label": {
+            "en": "ASIN",
+            "fr": "ASIN",
+            "de": "ASIN",
+            "es": "ASIN"
+          }
+        },
+        {
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "Price",
+            "fr": "Prix",
+            "de": "Preis",
+            "es": "Precio"
+          }
+        },
+        {
+          "key": "currency",
+          "type": "string",
+          "label": {
+            "en": "Currency",
+            "fr": "Devise",
+            "de": "Währung",
+            "es": "Moneda"
+          }
+        },
+        {
+          "key": "url",
+          "type": "string",
+          "label": {
+            "en": "Amazon link",
+            "fr": "Lien Amazon",
+            "de": "Amazon-Link",
+            "es": "Enlace de Amazon"
+          }
+        },
+        {
+          "key": "keepa_url",
+          "type": "string",
+          "label": {
+            "en": "Keepa price history",
+            "fr": "Historique des prix Keepa",
+            "de": "Keepa-Preisverlauf",
+            "es": "Historial de precios de Keepa"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_prices",
+      "label": {
+        "en": "Refresh Amazon prices",
+        "fr": "Rafraîchir les prix Amazon",
+        "de": "Amazon-Preise aktualisieren",
+        "es": "Actualizar precios de Amazon"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read the prices from Keepa now, for one product or all of them (one token per product).",
+        "fr": "Lit les prix sur Keepa maintenant, pour un produit ou pour tous (un jeton par produit).",
+        "de": "Liest die Preise jetzt bei Keepa, für ein Produkt oder alle (ein Token pro Produkt).",
+        "es": "Lee ahora los precios en Keepa, de un producto o de todos (un token por producto)."
+      },
+      "timeout_seconds": 60,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Product",
+            "fr": "Produit",
+            "de": "Produkt",
+            "es": "Producto"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "key": "updated",
+          "type": "number",
+          "label": {
+            "en": "Products read",
+            "fr": "Produits lus",
+            "de": "Gelesene Produkte",
+            "es": "Productos leídos"
+          }
+        },
+        {
+          "key": "tokens_left",
+          "type": "number",
+          "label": {
+            "en": "Keepa tokens left",
+            "fr": "Jetons Keepa restants",
+            "de": "Verbleibende Keepa-Token",
+            "es": "Tokens de Keepa restantes"
+          }
+        }
+      ]
+    },
+    {
+      "key": "get_price",
+      "label": {
+        "en": "Get an Amazon price",
+        "fr": "Lire un prix Amazon",
+        "de": "Amazon-Preis abrufen",
+        "es": "Obtener un precio de Amazon"
+      },
+      "description": {
+        "en": "Give the last known prices of a product to the next actions of the scene.",
+        "fr": "Donne les derniers prix connus d’un produit aux actions suivantes de la scène.",
+        "de": "Gibt die zuletzt bekannten Preise eines Produkts an die nächsten Aktionen der Szene.",
+        "es": "Pasa los últimos precios conocidos de un producto a las siguientes acciones de la escena."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Product",
+            "fr": "Produit",
+            "de": "Produkt",
+            "es": "Producto"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "title",
+          "type": "string",
+          "label": {
+            "en": "Product name",
+            "fr": "Nom du produit",
+            "de": "Produktname",
+            "es": "Nombre del producto"
+          }
+        },
+        {
+          "key": "available",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Available",
+            "fr": "Disponible",
+            "de": "Verfügbar",
+            "es": "Disponible"
+          }
+        },
+        {
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "Price",
+            "fr": "Prix",
+            "de": "Preis",
+            "es": "Precio"
+          }
+        },
+        {
+          "key": "lowest_price",
+          "type": "number",
+          "label": {
+            "en": "Lowest price ever",
+            "fr": "Prix le plus bas",
+            "de": "Tiefstpreis",
+            "es": "Precio mínimo"
+          }
+        },
+        {
+          "key": "average_price",
+          "type": "number",
+          "label": {
+            "en": "90-day average",
+            "fr": "Moyenne sur 90 jours",
+            "de": "90-Tage-Durchschnitt",
+            "es": "Media de 90 días"
+          }
+        },
+        {
+          "key": "target_price",
+          "type": "number",
+          "label": {
+            "en": "Target price",
+            "fr": "Prix cible",
+            "de": "Zielpreis",
+            "es": "Precio objetivo"
+          }
+        },
+        {
+          "key": "url",
+          "type": "string",
+          "label": {
+            "en": "Amazon link",
+            "fr": "Lien Amazon",
+            "de": "Amazon-Link",
+            "es": "Enlace de Amazon"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "price_watch",
+      "label": {
+        "en": "Amazon prices",
+        "fr": "Prix Amazon",
+        "de": "Amazon-Preise",
+        "es": "Precios de Amazon"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Tracked products with their price, deals and Keepa token balance.",
+        "fr": "Produits suivis avec leur prix, les bonnes affaires et le solde de jetons Keepa.",
+        "de": "Verfolgte Produkte mit Preis, Angeboten und Keepa-Token-Guthaben.",
+        "es": "Productos seguidos con su precio, las ofertas y el saldo de tokens de Keepa."
+      },
+      "icon": "shopping-cart",
+      "action_timeout_seconds": 60
     }
   ]
 }
